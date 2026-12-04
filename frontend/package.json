@@ -12,14 +12,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^4.0.121",
-    "@aws-sdk/client-dynamodb": "^3.1173.0",
-    "@aws-sdk/client-eventbridge": "^3.1173.0",
-    "@aws-sdk/client-secrets-manager": "^3.1173.0",
-    "@aws-sdk/client-ssm": "^3.1173.0",
-    "ai": "^7.0.177",
+    "@ai-sdk/openai": "^4.0.125",
+    "@aws-sdk/client-dynamodb": "^3.1178.0",
+    "@aws-sdk/client-eventbridge": "^3.1178.0",
+    "@aws-sdk/client-secrets-manager": "^3.1178.0",
+    "@aws-sdk/client-ssm": "^3.1178.0",
+    "ai": "^7.0.183",
     "aws4fetch": "^1.0.20",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.2",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-chartjs-2": "^5.3.1",
@@ -31,7 +31,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
@@ -40,6 +40,6 @@
     "jsdom": "^31.0.1",
     "tailwindcss": "^4",
     "typescript": "^6",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
