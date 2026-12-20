@@ -4,7 +4,16 @@ FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN ./mvnw -q -B dependency:go-offline
+# Maven Central sometimes answers 429 (too many requests) to shared CI runners. This image has
+# no curl or wget, so the wrapper fetches Maven with a small Java downloader that gives up on the
+# first error. Retry with growing pauses so one rate-limited request does not fail the build.
+RUN attempt=1; \
+    until ./mvnw -q -B dependency:go-offline; do \
+      if [ "$attempt" -ge 4 ]; then exit 1; fi; \
+      echo "dependency download failed (attempt $attempt of 4), retrying" >&2; \
+      sleep $((attempt * 20)); \
+      attempt=$((attempt + 1)); \
+    done
 COPY src/ src/
 RUN ./mvnw -q -B clean package -DskipTests
 
